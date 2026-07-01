@@ -543,6 +543,10 @@ async function copyOutput() {
   try {
     await navigator.clipboard.writeText(text);
     showToast('Copied to clipboard!');
+    // Activation event: user took a converted result. Privacy: sends only the
+    // chosen output format label — never the JSON content. Guarded so a
+    // blocked/absent GA (injected by the web build) never throws.
+    if (typeof gtag === 'function') gtag('event', 'convert', { format: state.format });
   } catch {
     showToast('Copy failed — select all and copy manually.');
   }
@@ -557,6 +561,9 @@ function downloadOutput() {
   const a    = Object.assign(document.createElement('a'), { href: url, download: `output.${fmt.ext}` });
   a.click();
   setTimeout(() => URL.revokeObjectURL(url), 5000);
+  // Activation event: user downloaded a converted result. Privacy: only the
+  // format label is sent — never the JSON content. Guarded (see copyOutput).
+  if (typeof gtag === 'function') gtag('event', 'convert', { format: state.format });
 }
 
 // ---------------------------------------------------------------------------
