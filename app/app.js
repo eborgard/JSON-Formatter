@@ -206,13 +206,15 @@ function toYAML(data) {
 }
 
 // --- XML ---
+// The xml-js UMD build copies its exports (json2xml, js2xml, …) directly onto
+// window, so call the global json2xml rather than a namespaced object.
 function toXML(data) {
-  const lib = window['xml-js'] || window.xmljs;
-  if (!lib) throw new Error('xml-js not loaded');
+  const json2xml = window.json2xml;
+  if (typeof json2xml !== 'function') throw new Error('xml-js not loaded');
   const payload = (Array.isArray(data) || data === null || typeof data !== 'object')
     ? { root: { item: data } }
     : { root: data };
-  const body = lib.json2xml(JSON.stringify(payload), { compact: false, spaces: 2 });
+  const body = json2xml(JSON.stringify(payload), { compact: true, spaces: 2 });
   return `<?xml version="1.0" encoding="UTF-8"?>\n${body}`;
 }
 
