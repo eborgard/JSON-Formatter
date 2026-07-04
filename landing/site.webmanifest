@@ -1,5 +1,5 @@
 {
-  "name": "JSON Formatter — Private In-Browser JSON Formatting & Conversion",
+  "name": "JSON Formatter: Private In-Browser JSON Formatting & Conversion",
   "short_name": "JSON Formatter",
   "description": "A free, private JSON formatter, validator and converter that beautifies, minifies, validates and converts JSON to YAML, XML, CSV, SQL, TypeScript and more, entirely in your browser. Nothing uploaded, nothing saved.",
   "start_url": "./",

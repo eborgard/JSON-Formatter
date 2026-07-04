@@ -165,7 +165,7 @@ function friendlyError(e, text) {
     const ch     = text[pos] != null ? `"${text[pos]}"` : 'end of input';
     return `Unexpected ${ch} at line ${line}, column ${col}.`;
   }
-  if (/Unexpected end/i.test(raw))   return 'Incomplete JSON — a closing bracket or quote is missing.';
+  if (/Unexpected end/i.test(raw))   return 'Incomplete JSON, a closing bracket or quote is missing.';
   if (/Unexpected token/i.test(raw)) return 'Invalid character found. Check for trailing commas, single quotes, or unquoted keys.';
   return 'Invalid JSON. Check the syntax and try again.';
 }
@@ -326,7 +326,7 @@ function inferInterface(name, data, out) {
 // --- Markdown Table ---
 function toMarkdownTable(data) {
   const rows = flattenToRows(data);
-  if (!rows.length) return '_No tabular data — paste an array of objects for best results._';
+  if (!rows.length) return '_No tabular data, paste an array of objects for best results._';
   const keys  = Object.keys(rows[0]);
   const hdr   = `| ${keys.join(' | ')} |`;
   const sep   = `| ${keys.map(() => '---').join(' | ')} |`;
@@ -544,11 +544,11 @@ async function copyOutput() {
     await navigator.clipboard.writeText(text);
     showToast('Copied to clipboard!');
     // Activation event: user took a converted result. Privacy: sends only the
-    // chosen output format label — never the JSON content. Guarded so a
+    // chosen output format label, never the JSON content. Guarded so a
     // blocked/absent GA (injected by the web build) never throws.
     if (typeof gtag === 'function') gtag('event', 'convert', { format: state.format });
   } catch {
-    showToast('Copy failed — select all and copy manually.');
+    showToast('Copy failed, select all and copy manually.');
   }
 }
 
@@ -562,7 +562,7 @@ function downloadOutput() {
   a.click();
   setTimeout(() => URL.revokeObjectURL(url), 5000);
   // Activation event: user downloaded a converted result. Privacy: only the
-  // format label is sent — never the JSON content. Guarded (see copyOutput).
+  // format label is sent, never the JSON content. Guarded (see copyOutput).
   if (typeof gtag === 'function') gtag('event', 'convert', { format: state.format });
 }
 
@@ -572,7 +572,7 @@ function downloadOutput() {
 function loadFile(file) {
   if (!file) return;
   if (file.size > 50 * 1024 * 1024) { showToast('File too large (max 50 MB).'); return; }
-  if (file.size > 10 * 1024 * 1024) showToast('Large file — conversion may be slow.', 4000);
+  if (file.size > 10 * 1024 * 1024) showToast('Large file, conversion may be slow.', 4000);
   const reader = new FileReader();
   reader.onload  = e => { const t = e.target.result; setInputValue(t); handleInput(t); };
   reader.onerror = () => showToast('Could not read the file.');
@@ -617,7 +617,7 @@ function initEvents() {
       setInputValue(t);
       handleInput(t);
     } catch {
-      showToast('Clipboard access denied — use Ctrl+V to paste.');
+      showToast('Clipboard access denied, use Ctrl+V to paste.');
     }
   });
 
@@ -677,7 +677,7 @@ function initEvents() {
       if (typeof inner !== 'string') { showToast('Input is not an escaped JSON string.'); return; }
       setInputValue(inner); handleInput(inner);
     } catch {
-      showToast('Could not unescape — input must be a quoted JSON string.');
+      showToast('Could not unescape, input must be a quoted JSON string.');
     }
   });
 
